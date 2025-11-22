@@ -124,11 +124,18 @@ async def start_secret_santa(interaction: Interaction):
         await gifter.send("\n".join([
             "Hello! You're receiving this message because you voted **yes** on the Secret Santa poll.",
             "(Thank you for your generosity this holiday season!!)",
-            "** **"
-            f"This bot randomly picked 1 of *{len(giftees) - 1}* people for you to send a gift to, and that person is..",
+            "** **",
+            "Now, you might be asking, what the hell is a Santa, and why is he Secret?",
+            "Secret Santa is a Western Christmas tradition where people in a group are randomly assigned someone to give a gift to.",
+            "(Each gifter should try their best to conceal who they'll be giving a gift to, as to not spoil the surprise.)",
+            "** **",
+            f"In this case, every person out of a total of **{len(giftees)}** will have somebody to give a gift to.",
+            "(No one person will ever have more than one person giving them a gift!!)",
+            "** **",
+            f"This bot picked one individual out of **{len(giftees) - 1}** for you to send a gift to, and that individual is..",
             f"|| {giftee.mention} ||",
-            "** **"
-            "You've got until <t:1766620800:R> to get something for them! Have a great time!!"
+            "** **",
+            "The limit is <t:1766620800:R>! Think of something and get it for them! Have a great time!!"
         ]))
 
     return await interaction.followup.send(

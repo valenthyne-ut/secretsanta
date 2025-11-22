@@ -10,7 +10,7 @@ client = SantaClient(
 
 def main() -> None:
     client.run(token)
-    
+
 @client.tree.command(
     description="Command to add members to The List."
 )
@@ -33,7 +33,34 @@ async def add_member(interaction: Interaction, member: Member):
             ephemeral=True
         )
 
-    # print(f"Secret santa unpaired list size: {len(client.unpaired_members)}")
+@client.tree.command(
+    description="Command to send Secret Santa messages to List members"
+)
+@app_commands.default_permissions(
+    manage_guild=True
+)
+async def start_secret_santa(interaction: Interaction):
+    list_size = len(client.unpaired_members)
+    
+    if list_size == 0:
+        return await interaction.response.send_message(
+            f":red_square: The List is empty! Add atleast four people to it.",
+            ephemeral=True
+        )
+
+    if list_size < 4:
+        return await interaction.response.send_message(
+            f""":red_square: The List has too little people! Add atleast four people to it.\nCurrent amount is **{list_size}**.""",
+            ephemeral=True
+        )
+
+    if list_size % 2 != 0:
+        return await interaction.response.send_message(
+            f""":red_square: Amount of people in The List must be even!\nCurrent amount is **{list_size}**.""",
+            ephemeral=True
+        )
+
+    await interaction.response.send_message("WIP")
 
 if __name__ == "__main__":
     main()

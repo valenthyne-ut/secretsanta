@@ -1,5 +1,6 @@
 from discord import Intents, Interaction, Member, app_commands
 from app.client import SantaClient
+from random import choice
 
 from app.config import token, working_guild
 
@@ -60,7 +61,20 @@ async def start_secret_santa(interaction: Interaction):
             ephemeral=True
         )
 
-    await interaction.response.send_message("WIP")
+    gifters = client.unpaired_members
+    giftees = client.unpaired_members
+
+    gifting_pairs: dict[str, str] = {}
+
+    while len(gifting_pairs) < list_size:
+        gifter = choice(gifters)
+        giftee = choice(giftees)
+        
+        if gifter.display_name in gifting_pairs.keys() or giftee.display_name in gifting_pairs.values() or gifter == giftee: continue
+        gifting_pairs[gifter.display_name] = giftee.display_name        
+
+    return await interaction.response.send_message("wip", ephemeral=True)
 
 if __name__ == "__main__":
     main()
+

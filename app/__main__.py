@@ -64,16 +64,27 @@ async def start_secret_santa(interaction: Interaction):
     gifters = client.unpaired_members
     giftees = client.unpaired_members
 
-    gifting_pairs: dict[str, str] = {}
+    gifting_pairs: dict[Member, Member] = {}
 
     while len(gifting_pairs) < list_size:
         gifter = choice(gifters)
         giftee = choice(giftees)
         
-        if gifter.display_name in gifting_pairs.keys() or giftee.display_name in gifting_pairs.values() or gifter == giftee: continue
-        gifting_pairs[gifter.display_name] = giftee.display_name        
+        if gifter in gifting_pairs.keys() or giftee in gifting_pairs.values() or gifter == giftee: continue
+        gifting_pairs[gifter] = giftee        
 
-    return await interaction.response.send_message("wip", ephemeral=True)
+    for gifter, giftee in gifting_pairs.items():
+        await gifter.send("\n".join([
+            "Hello! You're receiving this message because you voted **yes** on the Secret Santa poll.",
+            "(Thank you for your generosity this holiday season!!)",
+            "** **"
+            f"This bot randomly picked 1 of *{len(giftees) - 1}* people for you to send a gift to, and that person is..",
+            f"|| {giftee.mention} ||",
+            "** **"
+            "You've got until <t:1766620800:R> to get something for them! Have a great time!!"
+        ]))
+
+    return await interaction.response.send_message(":green_square: Messages have been sent!", ephemeral=True)
 
 if __name__ == "__main__":
     main()

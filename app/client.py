@@ -1,4 +1,4 @@
-from discord import Client, Intents, Object
+from discord import Client, Intents, Member, Object
 from discord.app_commands import CommandTree
 
 class SantaClient(Client):
@@ -6,6 +6,8 @@ class SantaClient(Client):
         super().__init__(intents=intents)
         self.tree = CommandTree(self)
         self.working_guild = Object(working_guild)
+
+        self.unpaired_members: list[Member] = []
 
     async def setup_hook(self):
         self.tree.copy_global_to(guild=self.working_guild)

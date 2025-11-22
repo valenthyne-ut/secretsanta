@@ -35,6 +35,43 @@ async def add_member(interaction: Interaction, member: Member):
         )
 
 @client.tree.command(
+    description="Command to test DM capabilities with List members"
+)
+@app_commands.default_permissions(
+    manage_guild=True
+)
+async def test_dms(interaction: Interaction):
+    list_size = len(client.unpaired_members)
+
+    if list_size == 0:
+        return await interaction.response.send_message(
+            f":red_square: The List is empty! Add atleast one person to it.",
+            ephemeral=True
+        )
+
+    member_errors: list[str] = []
+
+    for member in client.unpaired_members:
+        try: await member.create_dm()
+        except: member_errors.append(member.mention)
+
+    member_errors_count = len(member_errors)
+
+    if member_errors_count == 0:
+        return await interaction.response.send_message(
+            f":green_square: Successfully opened a DM with everyone on The List! You should have no issues.",
+            ephemeral=True
+        )
+    else:
+        return await interaction.response.send_message(
+            "\n".join([
+                f":red_square: Couldn't open a DM with the following people:",
+                ", ".join(member_errors)
+            ]),
+            ephemeral=True
+        )
+
+@client.tree.command(
     description="Command to send Secret Santa messages to List members"
 )
 @app_commands.default_permissions(

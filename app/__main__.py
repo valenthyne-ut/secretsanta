@@ -10,13 +10,16 @@ client = SantaClient(
 
 def main() -> None:
     client.run(token)
-
-# @client.tree.command()
-# async def echo(interaction: Interaction):
-#     await interaction.response.send_message("Echo!")
-
-@client.tree.command()
-@app_commands.describe(member="The member you want to add to the Secret Santa list.")
+    
+@client.tree.command(
+    description="Command to add members to The List."
+)
+@app_commands.describe(
+    member="The member you want to add to The List."
+)
+@app_commands.default_permissions(
+    manage_guild=True
+)
 async def add_member(interaction: Interaction, member: Member):
     if member not in client.unpaired_members:
         client.unpaired_members.append(member)

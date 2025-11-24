@@ -84,18 +84,13 @@ async def start_secret_santa(interaction: Interaction):
     
     if list_size == 0:
         return await interaction.response.send_message(
-            content=f":red_square: The List is empty! Add atleast four people to it.",
+            content=f":red_square: The List is empty! Add atleast three people to it.",
             ephemeral=True
         )
 
-    if list_size < 4:
+    if list_size < 3:
         return await interaction.response.send_message(
-            content=f""":red_square: The List has too little people! Add atleast four people to it.\nCurrent amount is **{list_size}**."""
-        )
-
-    if list_size % 2 != 0:
-        return await interaction.response.send_message(
-            content=f""":red_square: Amount of people in The List must be even!\nCurrent amount is **{list_size}**.""",
+            content=f""":red_square: The List has too little people! Add atleast three people to it.\nCurrent amount is **{list_size}**."""
         )
 
     gifters = client.unpaired_members
